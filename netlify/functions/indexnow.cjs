@@ -1,4 +1,4 @@
-// netlify/functions/indexnow.js
+// netlify/functions/indexnow.cjs
 // -----------------------------------------------------------------------------
 // Vidforges — Serverless relay for IndexNow pings
 // Spec (simplified): https://www.indexnow.org/documentation
