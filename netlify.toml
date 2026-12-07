@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "out"
 
+# La clé IndexNow est publique par conception (elle est servie à /<clé>.txt) : on l'exclut du scan de secrets
+# de Netlify, qui sinon fait échouer le build (« non-zero exit code: 2 ») dès que la valeur apparaît dans le code.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "INDEXNOW_KEY,INDEXNOW_KEY_LOCATION,INDEXNOW_HOST,INDEXNOW_BASE_URL"
+
 [functions]
   directory = "netlify/functions"
 
