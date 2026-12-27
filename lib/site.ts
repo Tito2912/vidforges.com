@@ -23,7 +23,7 @@
     capcut: 'https://capcutaffiliateprogram.pxf.io/yq111D',
     invideo: 'https://invideo.sjv.io/3JrYry',
     kling: 'https://klingaiaffiliate.pxf.io/4G9Der',
-    shopify: 'https://shopify.pxf.io/6yLX0r',
+    shopify: 'https://shopify.pxf.io/DWvMPq',
     make: 'https://www.make.com/en/register?pc=makebyebyesalariat',
     systeme: 'https://systeme.io/fr?sa=sa022920257535b2a67f9fded54e95fb2cb3a100dc',
   },
