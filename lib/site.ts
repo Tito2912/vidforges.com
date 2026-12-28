@@ -18,7 +18,7 @@
     pictory: 'https://pictory.ai?fpr=tony53',
     akool: 'https://akool.com/?via=rayzideoai',
     heygen:
-      'https://www.heygen.com/?sid=rewardful&utm_content=creator&utm_medium=affiliate&via=rayzvideoai',
+      'https://www.heygen.com/',
     wordpress: 'https://automattic.pxf.io/9VWqM0',
     capcut: 'https://capcutaffiliateprogram.pxf.io/yq111D',
     invideo: 'https://invideo.sjv.io/3JrYry',
