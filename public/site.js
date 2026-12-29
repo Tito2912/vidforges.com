@@ -278,7 +278,7 @@
         '<div class="cookie-content">' +
         '<p><strong data-cookie-title></strong> <span data-cookie-text></span></p>' +
         '<div class="cookie-actions">' +
-        '<button type="button" class="btn-secondary" data-cookie-action="reject"></button>' +
+        '<button type="button" class="btn-primary" data-cookie-action="reject"></button>' +
         '<button type="button" class="btn-secondary" data-cookie-action="customize"></button>' +
         '<button type="button" class="btn-primary" data-cookie-action="accept"></button>' +
         '</div>' +
