@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
-        <script src="/site.js" defer />
+        <script src="/site.js?v=20261229c" defer />
       </body>
     </html>
   );

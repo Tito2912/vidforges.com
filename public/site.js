@@ -40,9 +40,7 @@
         externalMediaDesc: 'Enables YouTube embeds (youtube-nocookie.com).',
         save: 'Save',
         close: 'Close',
-        videoPlaceholderTitle: 'Click to load video',
-        videoPlaceholderBody: 'External media (YouTube) is blocked until you allow it.',
-        videoPlaceholderCta: 'Load video',
+        videoPlaceholderCta: 'Play video. It will load from YouTube.',
       },
       fr: {
         manageCookies: 'Gérer les cookies',
@@ -65,9 +63,7 @@
         externalMediaDesc: 'Active les vidéos YouTube (youtube-nocookie.com).',
         save: 'Enregistrer',
         close: 'Fermer',
-        videoPlaceholderTitle: 'Cliquer pour charger la vidéo',
-        videoPlaceholderBody: 'Les médias externes (YouTube) sont bloqués tant que vous ne les autorisez pas.',
-        videoPlaceholderCta: 'Charger la vidéo',
+        videoPlaceholderCta: 'Lire la vidéo. Elle sera chargée depuis YouTube.',
       },
       es: {
         manageCookies: 'Gestionar cookies',
@@ -90,9 +86,7 @@
         externalMediaDesc: 'Activa vídeos de YouTube (youtube-nocookie.com).',
         save: 'Guardar',
         close: 'Cerrar',
-        videoPlaceholderTitle: 'Haz clic para cargar el vídeo',
-        videoPlaceholderBody: 'Los medios externos (YouTube) están bloqueados hasta que los permitas.',
-        videoPlaceholderCta: 'Cargar vídeo',
+        videoPlaceholderCta: 'Reproducir vídeo. Se cargará desde YouTube.',
       },
       de: {
         manageCookies: 'Cookies verwalten',
@@ -115,9 +109,7 @@
         externalMediaDesc: 'Aktiviert YouTube-Einbettungen (youtube-nocookie.com).',
         save: 'Speichern',
         close: 'Schließen',
-        videoPlaceholderTitle: 'Klicken, um das Video zu laden',
-        videoPlaceholderBody: 'Externe Medien (YouTube) sind blockiert, bis du sie erlaubst.',
-        videoPlaceholderCta: 'Video laden',
+        videoPlaceholderCta: 'Video abspielen. Es wird von YouTube geladen.',
       },
     };
 
@@ -447,99 +439,73 @@
     return (
       'https://www.youtube-nocookie.com/embed/' +
       encodeURIComponent(String(id || '')) +
-      '?rel=0&modestbranding=1&playsinline=1'
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1'
     );
   }
 
   function renderYouTubeIframe(el, id, title) {
     el.textContent = '';
-    el.classList.add('card');
-
     var iframe = document.createElement('iframe');
     iframe.className = 'video-embed';
-    iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     iframe.allowFullscreen = true;
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.src = buildYouTubeUrl(id);
     iframe.title = title || 'YouTube video';
     el.appendChild(iframe);
-  }
-
-  function renderYouTubePlaceholder(el, copy, thumb, title) {
-    el.textContent = '';
-    el.classList.add('card');
-
-    var wrap = document.createElement('div');
-    wrap.className = 'video-placeholder';
-
-    var t = safeText(thumb, 500);
-    if (t) {
-      var img = document.createElement('img');
-      img.className = 'video-thumb';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.alt = safeText(title, 120) || 'Video thumbnail';
-      img.src = t;
-      wrap.appendChild(img);
-    }
-
-    var strong = document.createElement('strong');
-    strong.textContent = copy.videoPlaceholderTitle;
-    wrap.appendChild(strong);
-
-    var body = document.createElement('div');
-    body.className = 'muted';
-    body.textContent = copy.videoPlaceholderBody;
-    wrap.appendChild(body);
-
-    var actions = document.createElement('div');
-    actions.className = 'video-actions';
-
-    var manage = document.createElement('button');
-    manage.type = 'button';
-    manage.className = 'btn-secondary';
-    manage.textContent = copy.manageCookies;
-    manage.addEventListener('click', openCookieSettings);
-
-    var load = document.createElement('button');
-    load.type = 'button';
-    load.textContent = copy.videoPlaceholderCta;
-    load.addEventListener('click', function () {
-      var next = readConsent() || { analytics: false, externalMedia: false };
-      next.externalMedia = true;
-      writeConsent(next);
-      hideCookieBanner();
-      applyConsent(next);
-    });
-
-    actions.appendChild(manage);
-    actions.appendChild(load);
-    wrap.appendChild(actions);
-    el.appendChild(wrap);
+    iframe.focus({ preventScroll: true });
   }
 
   function enhanceYouTubeEmbeds(consent, copy) {
-    var nodes = document.querySelectorAll('[data-youtube-id]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      var id = el.getAttribute('data-youtube-id') || '';
-      if (!id) continue;
-      var title = el.getAttribute('data-youtube-title') || '';
-      var thumb = el.getAttribute('data-youtube-thumb') || '';
-      var mode = consent && consent.externalMedia ? 'iframe' : 'placeholder';
-      if (el.getAttribute('data-video-mode') === mode) continue;
-      el.setAttribute('data-video-mode', mode);
+    document.querySelectorAll('[data-youtube-id]').forEach(function (el) {
+      var id = el.getAttribute('data-youtube-id');
+      if (!id || el.querySelector('button')) return;
+      var player = el.querySelector('iframe');
+      if (player && consent && consent.externalMedia) return;
+      if (player) player.remove();
 
-      if (mode === 'iframe') renderYouTubeIframe(el, id, title);
-      else renderYouTubePlaceholder(el, copy, thumb, title);
-    }
+      var title = el.getAttribute('data-youtube-title');
+      var thumb = el.getAttribute('data-youtube-thumb');
+      el.classList.add('video-au-clic');
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'video-placeholder';
+      button.setAttribute('aria-label', copy.videoPlaceholderCta + ' ' + title);
+
+      if (thumb && thumb.indexOf('/images/') === 0) {
+        var img = document.createElement('img');
+        img.className = 'video-thumb';
+        img.alt = '';
+        img.loading = 'lazy';
+        img.src = thumb;
+        button.appendChild(img);
+      }
+
+      var play = document.createElement('span');
+      play.className = 'video-play';
+      play.setAttribute('aria-hidden', 'true');
+      button.appendChild(play);
+
+      var label = document.createElement('span');
+      label.textContent = copy.videoPlaceholderCta;
+      button.appendChild(label);
+      button.addEventListener('click', function () {
+        var next = readConsent() || { analytics: false, externalMedia: false };
+        if (!next.externalMedia) {
+          next.externalMedia = true;
+          writeConsent(next);
+          hideCookieBanner();
+        }
+        renderYouTubeIframe(el, id, title);
+      });
+      el.appendChild(button);
+    });
   }
 
   function applyConsent(consent) {
-    var copy = getCopy();
     if (consent && consent.analytics) ensureGa4Loaded();
-    enhanceYouTubeEmbeds(consent || { analytics: false, externalMedia: false }, copy);
+    enhanceYouTubeEmbeds(consent, getCopy());
   }
 
   function normalizePrefix(prefix) {

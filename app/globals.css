@@ -827,10 +827,81 @@ main .blog-header { margin-top: var(--space-6); }
 .cookie-row label { display: flex; gap: var(--space-3); align-items: center; margin: 0; }
 .cookie-row input { margin: 0; }
 
-.video-placeholder { display: grid; gap: var(--space-3); }
-.video-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--border-radius); }
-.video-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-3); }
-.video-embed { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--border-radius); }
+[data-youtube-id] {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--gray-900);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.video-au-clic > .video-placeholder,
+.video-au-clic > .video-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: white;
+}
+.video-placeholder .video-thumb {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-thumb[src^="/images/demos/"] { max-width: 540px; }
+.video-play {
+  position: relative;
+  z-index: 1;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 12px #11182799;
+}
+.video-play::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 23px;
+  border: 12px solid transparent;
+  border-left: 20px solid var(--gray-900);
+}
+.video-placeholder span:last-child {
+  position: relative;
+  padding: 6px 12px;
+  border-radius: var(--border-radius);
+  background: var(--gray-900);
+}
+.video-au-clic:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  outline: 3px solid white;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 9px var(--gray-900);
+}
 /* petits écrans */
 :where(img, video) { max-width: 100%; height: auto; }
 .grid > *, .stack > * { min-width: 0; }
